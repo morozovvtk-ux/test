@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evgenyi Marketing — Цифровой маркетинг и продвижение</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background: #0a0a0f; color: #e0e0e0; overflow-x: hidden; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Space Grotesk', sans-serif; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a0f; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #6366f1, #8b5cf6); border-radius: 4px; }
+
+        /* Animated gradient background */
+        .gradient-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+            background: radial-gradient(ellipse at 20% 50%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
+                        radial-gradient(ellipse at 80% 20%, rgba(139, 92, 246, 0.06) 0%, transparent 50%),
+                        radial-gradient(ellipse at 50% 80%, rgba(236, 72, 153, 0.05) 0%, transparent 50%);
+        }
+
+        /* Floating particles */
+        .particle {
+            position: absolute; border-radius: 50%; pointer-events: none;
+            animation: floatParticle linear infinite;
+        }
+        @keyframes floatParticle {
+            0% { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) translateX(100px) scale(0); opacity: 0; }
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            background: rgba(10, 10, 15, 0.7);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s ease;
+        }
+        .navbar.scrolled { background: rgba(10, 10, 15, 0.95); box-shadow: 0 4px 30px rgba(0,0,0,0.3); }
+        .nav-link {
+            position: relative; color: #a0a0b0; text-decoration: none; font-weight: 500;
+            transition: color 0.3s ease; padding: 8px 0;
+        }
+        .nav-link:hover { color: #fff; }
+        .nav-link::after {
+            content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px;
+            background: linear-gradient(90deg, #6366f1, #8b5cf6); transition: width 0.3s ease;
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        /* Hero */
+        .hero-title {
+            font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 800; line-height: 1.1;
+            background: linear-gradient(135deg, #ffffff 0%, #c4b5fd 50%, #6366f1 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.3rem); color: #8888a0; line-height: 1.7;
+        }
+        .glow-text {
+            text-shadow: 0 0 40px rgba(99, 102, 241, 0.5), 0 0 80px rgba(99, 102, 241, 0.2);
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white; padding: 16px 36px; border-radius: 12px; font-weight: 600;
+            border: none; cursor: pointer; transition: all 0.3s ease;
+            position: relative; overflow: hidden;
+        }
+        .btn-primary::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        .btn-primary:hover::before { left: 100%; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(99, 102, 241, 0.4); }
+
+        .btn-secondary {
+            background: transparent; color: #c4b5fd; padding: 16px 36px; border-radius: 12px;
+            font-weight: 600; border: 1px solid rgba(99, 102, 241, 0.3); cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn-secondary:hover {
+            border-color: #6366f1; background: rgba(99, 102, 241, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Cards */
+        .service-card {
+            background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 20px; padding: 40px; transition: all 0.4s ease;
+            position: relative; overflow: hidden;
+        }
+        .service-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.5), transparent);
+            opacity: 0; transition: opacity 0.4s ease;
+        }
+        .service-card:hover { transform: translateY(-8px); border-color: rgba(99, 102, 241, 0.2);
+            background: rgba(255,255,255,0.05); }
+        .service-card:hover::before { opacity: 1; }
+
+        .stat-card {
+            background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 16px; padding: 30px; text-align: center;
+        }
+        .stat-number {
+            font-size: 3rem; font-weight: 800; font-family: 'Space Grotesk', sans-serif;
+            background: linear-gradient(135deg, #6366f1, #ec4899);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+
+        /* Case cards */
+        .case-card {
+            background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 20px; overflow: hidden; transition: all 0.4s ease;
+        }
+        .case-card:hover { transform: translateY(-5px); border-color: rgba(99, 102, 241, 0.3); }
+        .case-image {
+            width: 100%; height: 240px; object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .case-card:hover .case-image { transform: scale(1.05); }
+
+        /* Testimonial */
+        .testimonial-card {
+            background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 20px; padding: 35px; position: relative;
+        }
+        .testimonial-card::before {
+            content: '"'; position: absolute; top: 15px; left: 25px;
+            font-size: 5rem; font-family: Georgia, serif; color: rgba(99, 102, 241, 0.15);
+            line-height: 1;
+        }
+
+        /* Process steps */
+        .step-line {
+            position: absolute; left: 50%; top: 0; bottom: 0; width: 2px;
+            background: linear-gradient(180deg, rgba(99, 102, 241, 0.3), rgba(139, 92, 246, 0.1));
+            transform: translateX(-50%);
+        }
+        .step-dot {
+            width: 16px; height: 16px; border-radius: 50%;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border: 3px solid #0a0a0f; position: relative; z-index: 1;
+        }
+
+        /* Section titles */
+        .section-label {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-size: 0.85rem; font-weight: 600; text-transform: uppercase;
+            letter-spacing: 2px; color: #8b5cf6; margin-bottom: 16px;
+        }
+        .section-label::before {
+            content: ''; width: 30px; height: 2px;
+            background: linear-gradient(90deg, #6366f1, transparent);
+        }
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        /* Reveal animations */
+        .reveal {
+            opacity: 0; transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+        .reveal-delay-5 { transition-delay: 0.5s; }
+
+        /* Marquee */
+        .marquee-container { overflow: hidden; white-space: nowrap; }
+        .marquee-content {
+            display: inline-flex; gap: 60px; animation: marquee 30s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .marquee-item {
+            font-size: 1.5rem; font-weight: 700; color: rgba(255,255,255,0.06);
+            text-transform: uppercase; letter-spacing: 4px; white-space: nowrap;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        /* Pricing */
+        .pricing-card {
+            background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 24px; padding: 45px; transition: all 0.4s ease; position: relative;
+        }
+        .pricing-card.featured {
+            border-color: rgba(99, 102, 241, 0.4);
+            background: rgba(99, 102, 241, 0.05);
+        }
+        .pricing-card.featured::before {
+            content: 'Популярный'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+            background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white;
+            padding: 6px 20px; border-radius: 20px; font-size: 0.8rem; font-weight: 600;
+        }
+        .pricing-card:hover { transform: translateY(-5px); }
+
+        /* Mobile menu */
+        .mobile-menu {
+            position: fixed; top: 0; right: -100%; width: 100%; height: 100vh;
+            background: rgba(10, 10, 15, 0.98); backdrop-filter: blur(20px);
+            z-index: 999; transition: right 0.4s ease;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+        }
+        .mobile-menu.open { right: 0; }
+        .mobile-menu a {
+            font-size: 1.5rem; color: #e0e0e0; text-decoration: none; padding: 15px;
+            font-weight: 600; transition: color 0.3s;
+        }
+        .mobile-menu a:hover { color: #6366f1; }
+        .hamburger { display: none; cursor: pointer; z-index: 1001; }
+        .hamburger span {
+            display: block; width: 28px; height: 2px; background: white;
+            margin: 6px 0; transition: all 0.3s ease;
+        }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(6px, 6px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(6px, -6px); }
+
+        /* Cursor glow */
+        .cursor-glow {
+            position: fixed; width: 300px; height: 300px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.08), transparent 70%);
+            pointer-events: none; z-index: 0; transform: translate(-50%, -50%);
+            transition: opacity 0.3s;
+        }
+
+        /* Contact form */
+        .form-input {
+            width: 100%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px; padding: 16px 20px; color: #e0e0e0; font-size: 1rem;
+            font-family: 'Inter', sans-serif; transition: all 0.3s ease; outline: none;
+        }
+        .form-input:focus { border-color: #6366f1; background: rgba(99, 102, 241, 0.05);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1); }
+        .form-input::placeholder { color: #555570; }
+
+        /* Footer */
+        footer { border-top: 1px solid rgba(255,255,255,0.05); }
+
+        /* Logo animation */
+        .logo-text {
+            font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.5rem;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6, #ec4899);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Grid pattern */
+        .grid-pattern {
+            background-image:
+                linear-gradient(rgba(99, 102, 241, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(99, 102, 241, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        /* Animated counter */
+        @keyframes countUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hamburger { display: block; }
+            .desktop-nav { display: none !important; }
+            .step-line { left: 20px; }
+            .step-dot { position: relative; left: 0; }
+        }
+
+        /* Smooth section padding */
+        section { padding: 100px 0; }
+
+        /* Progress bar on scroll */
+        .scroll-progress {
+            position: fixed; top: 0; left: 0; height: 3px; z-index: 1001;
+            background: linear-gradient(90deg, #6366f1, #8b5cf6, #ec4899);
+            width: 0%; transition: width 0.1s;
+        }
+
+        /* Tech stack icons area */
+        .tech-icon {
+            width: 50px; height: 50px; border-radius: 12px;
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.3s ease;
+        }
+        .tech-icon:hover { transform: translateY(-3px); border-color: rgba(99, 102, 241, 0.3);
+            background: rgba(99, 102, 241, 0.1); }
+
+        /* Image placeholder styling */
+        .img-placeholder {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.05));
+            display: flex; align-items: center; justify-content: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="gradient-bg"></div>
+    <div class="cursor-glow" id="cursorGlow"></div>
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="#hero" class="logo-text">Evgenyi.Marketing</a>
+            <div class="desktop-nav flex items-center gap-8">
+                <a href="#services" class="nav-link">Услуги</a>
+                <a href="#cases" class="nav-link">Кейсы</a>
+                <a href="#process" class="nav-link">Процесс</a>
+                <a href="#pricing" class="nav-link">Цены</a>
+                <a href="#reviews" class="nav-link">Отзывы</a>
+                <a href="#contact" class="btn-primary" style="padding: 10px 24px; font-size: 0.9rem;">Связаться</a>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#services" onclick="closeMobileMenu()">Услуги</a>
+        <a href="#cases" onclick="closeMobileMenu()">Кейсы</a>
+        <a href="#process" onclick="closeMobileMenu()">Процесс</a>
+        <a href="#pricing" onclick="closeMobileMenu()">Цены</a>
+        <a href="#reviews" onclick="closeMobileMenu()">Отзывы</a>
+        <a href="#contact" onclick="closeMobileMenu()" class="btn-primary mt-4">Связаться</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="min-h-screen flex items-center relative grid-pattern" style="padding-top: 100px;">
+        <!-- Floating particles -->
+        <div id="particles" style="position:absolute;top:0;left:0;width:100%;height:100%;overflow:hidden;pointer-events:none;"></div>
+
+        <div class="max-w-7xl mx-auto px-6 w-full">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="reveal">
+                    <div class="section-label">
+                        <span>Digital-маркетинг нового поколения</span>
+                    </div>
+                    <h1 class="hero-title mb-6">
+                        Превращаем трафик в <span style="background: linear-gradient(135deg, #6366f1, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">реальную прибыль</span>
+                    </h1>
+                    <p class="hero-subtitle mb-10 max-w-lg">
+                        Разрабатываем стратегии цифрового маркетинга, которые приносят измеримые результаты. SEO, контекстная реклама, SMM и аналитика для вашего бизнеса.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#contact" class="btn-primary">Начать проект →</a>
+                        <a href="#cases" class="btn-secondary">Смотреть кейсы</a>
+                    </div>
+                    <div class="flex items-center gap-6 mt-10">
+                        <div class="flex -space-x-3">
+                            <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#8b5cf6);border:2px solid #0a0a0f;display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:700;">АК</div>
+                            <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#ec4899,#f43f5e);border:2px solid #0a0a0f;display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:700;">МП</div>
+                            <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#10b981,#34d399);border:2px solid #0a0a0f;display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:700;">СВ</div>
+                            <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#fbbf24);border:2px solid #0a0a0f;display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:700;">+99</div>
+                        </div>
+                        <div>
+                            <div style="font-weight:700;color:#fff;">100+ клиентов</div>
+                            <div style="font-size:0.85rem;color:#666;">Доверяют нам</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal reveal-delay-2 hidden lg:block">
+                    <!-- Hero visual - Abstract dashboard -->
+                    <div class="relative">
+                        <div class="absolute -inset-4 bg-gradient-to-r from-indigo-500/20 to-purple-500/20 rounded-3xl blur-2xl"></div>
+                        <div class="relative bg-gradient-to-br from-white/5 to-white/[0.02] border border-white/10 rounded-3xl p-8 backdrop-blur-sm">
+                            <!-- Mock dashboard -->
+                            <div class="flex items-center gap-2 mb-6">
+                                <div style="width:12px;height:12px;border-radius:50%;background:#ef4444;"></div>
+                                <div style="width:12px;height:12px;border-radius:50%;background:#f59e0b;"></div>
+                                <div style="width:12px;height:12px;border-radius:50%;background:#22c55e;"></div>
+                                <span style="margin-left:auto;font-size:0.8rem;color:#555;">analytics-dashboard</span>
+                            </div>
+                            <!-- Chart bars -->
+                            <div class="flex items-end gap-3 mb-8" style="height:160px;">
+                                <div class="flex-1 bg-gradient-to-t from-indigo-600 to-indigo-400 rounded-t-lg transition-all duration-1000" style="height:40%;animation:growBar1 2s ease-out;"></div>
+                                <div class="flex-1 bg-gradient-to-t from-purple-600 to-purple-400 rounded-t-lg" style="height:65%;"></div>
+                                <div class="flex-1 bg-gradient-to-t from-pink-600 to-pink-400 rounded-t-lg" style="height:45%;"></div>
+                                <div class="flex-1 bg-gradient-to-t from-indigo-600 to-indigo-400 rounded-t-lg" style="height:80%;"></div>
+                                <div class="flex-1 bg-gradient-to-t from-purple-600 to-purple-400 rounded-t-lg" style="height:55%;"></div>
+                                <div class="flex-1 bg-gradient-to-t from-indigo-600 to-indigo-400 rounded-t-lg" style="height:90%;"></div>
+                                <div class="flex-1 bg-gradient-to-t from-pink-600 to-pink-400 rounded-t-lg" style="height:70%;"></div>
+                            </div>
+                            <!-- Stats row -->
+                            <div class="grid grid-cols-3 gap-4">
+                                <div class="bg-white/5 rounded-xl p-4">
+                                    <div style="font-size:0.75rem;color:#888;margin-bottom:4px;">Конверсия</div>
+                                    <div style="font-size:1.3rem;font-weight:700;color:#22c55e;">+147%</div>
+                                </div>
+                                <div class="bg-white/5 rounded-xl p-4">
+                                    <div style="font-size:0.75rem;color:#888;margin-bottom:4px;">Трафик</div>
+                                    <div style="font-size:1.3rem;font-weight:700;color:#6366f1;">+284%</div>
+                                </div>
+                                <div class="bg-white/5 rounded-xl p-4">
+                                    <div style="font-size:0.75rem;color:#888;margin-bottom:4px;">ROI</div>
+                                    <div style="font-size:1.3rem;font-weight:700;color:#f59e0b;">5.2x</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee-container py-8 border-y border-white/5">
+        <div class="marquee-content">
+            <span class="marquee-item">SEO продвижение</span>
+            <span class="marquee-item">•</span>
+            <span class="marquee-item">Контекстная реклама</span>
+            <span class="marquee-item">•</span>
+            <span class="marquee-item">SMM</span>
+            <span class="marquee-item">•</span>
+            <span class="marquee-item">Таргетированная реклама</span>
+            <span class="marquee-item">•</span>
+            <span class="marquee-item">Контент-маркетинг</span>
+            <span class="marquee-item">•</span>
+            <span class="marquee-item">Email-маркетинг</span>
+            <span class="marquee-item">•</span>
+            <span class="marquee-item">Аналитика</span>
+            <span class="marquee-item">•</span>
+            <span class="marquee-item">SEO продвижение</span>
+            <span class="marquee-item">•</span>
+            <span class="marquee-item">Контекстная реклама</span>
+            <span class="marquee-item">•</span>
+            <span class="marquee-item">SMM</span>
+            <span class="marquee-item">•</span>
+            <span class="marquee-item">Таргетированная реклама</span>
+            <span class="marquee-item">•</span>
+            <span class="marquee-item">Контент-маркетинг</span>
+            <span class="marquee-item">•</span>
+            <span class="marquee-item">Email-маркетинг</span>
+            <span class="marquee-item">•</span>
+            <span class="marquee-item">Аналитика</span>
+            <span class="marquee-item">•</span>
+        </div>
+    </div>
+
+    <!-- Stats -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="stat-card reveal">
+                    <div class="stat-number" data-count="150">0</div>
+                    <div style="color:#888;margin-top:8px;">Реализованных проектов</div>
+                </div>
+                <div class="stat-card reveal reveal-delay-1">
+                    <div class="stat-number" data-count="8">0</div>
+                    <div style="color:#888;margin-top:8px;">Лет опыта</div>
+                </div>
+                <div class="stat-card reveal reveal-delay-2">
+                    <div class="stat-number" data-count="97">0</div>
+                    <div style="color:#888;margin-top:8px;">% клиентов возвращаются</div>
+                </div>
+                <div class="stat-card reveal reveal-delay-3">
+                    <div class="stat-number" data-count="12">0</div>
+                    <div style="color:#888;margin-top:8px;">Экспертов в команде</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <div class="section-label justify-center">
+                    <span>Наши услуги</span>
+                </div>
+                <h2 class="section-title">Полный спектр <span style="color:#6366f1;">digital-услуг</span></h2>
+                <p style="color:#888;max-w-2xl;margin:0 auto;">Комплексные решения для роста вашего бизнеса в цифровом пространстве</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="service-card reveal">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500/20 to-indigo-500/5 flex items-center justify-center mb-6">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                    </div>
+                    <h3 style="font-size:1.3rem;font-weight:700;margin-bottom:12px;">SEO продвижение</h3>
+                    <p style="color:#888;line-height:1.7;">Выводим сайты в топ поисковых систем. Техническая оптимизация, линкбилдинг, контент-стратегия.</p>
+                    <div style="margin-top:20px;display:flex;flex-wrap:gap:8px;">
+                        <span style="background:rgba(99,102,241,0.1);color:#6366f1;padding:4px 12px;border-radius:20px;font-size:0.8rem;">Аудит сайта</span>
+                        <span style="background:rgba(99,102,241,0.1);color:#6366f1;padding:4px 12px;border-radius:20px;font-size:0.8rem;">Ядро</span>
+                        <span style="background:rgba(99,102,241,0.1);color:#6366f1;padding:4px 12px;border-radius:20px;font-size:0.8rem;">Контент</span>
+                    </div>
+                </div>
+
+                <div class="service-card reveal reveal-delay-1">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-500/20 to-purple-500/5 flex items-center justify-center mb-6">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    </div>
+                    <h3 style="font-size:1.3rem;font-weight:700;margin-bottom:12px;">Контекстная реклама</h3>
+                    <p style="color:#888;line-height:1.7;">Настройка и ведение рекламных кампаний в Яндекс.Директ и Google Ads с максимальной конверсией.</p>
+                    <div style="margin-top:20px;display:flex;flex-wrap:gap:8px;">
+                        <span style="background:rgba(139,92,246,0.1);color:#8b5cf6;padding:4px 12px;border-radius:20px;font-size:0.8rem;">Яндекс</span>
+                        <span style="background:rgba(139,92,246,0.1);color:#8b5cf6;padding:4px 12px;border-radius:20px;font-size:0.8rem;">Google</span>
+                        <span style="background:rgba(139,92,246,0.1);color:#8b5cf6;padding:4px 12px;border-radius:20px;font-size:0.8rem;">Ретаргетинг</span>
+                    </div>
+                </div>
+
+                <div class="service-card reveal reveal-delay-2">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-pink-500/20 to-pink-500/5 flex items-center justify-center mb-6">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                    </div>
+                    <h3 style="font-size:1.3rem;font-weight:700;margin-bottom:12px;">SMM</h3>
+                    <p style="color:#888;line-height:1.7;">Ведение социальных сетей, создание контента, построение комьюнити и увеличение вовлеченности.</p>
+                    <div style="margin-top:20px;display:flex;flex-wrap:gap:8px;">
+                        <span style="background:rgba(236,72,153,0.1);color:#ec4899;padding:4px 12px;border-radius:20px;font-size:0.8rem;">Telegram</span>
+                        <span style="background:rgba(236,72,153,0.1);color:#ec4899;padding:4px 12px;border-radius:20px;font-size:0.8rem;">VK</span>
+                        <span style="background:rgba(236,72,153,0.1);color:#ec4899;padding:4px 12px;border-radius:20px;font-size:0.8rem;">Instagram</span>
+                    </div>
+                </div>
+
+                <div class="service-card reveal reveal-delay-3">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-green-500/20 to-green-500/5 flex items-center justify-center mb-6">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    </div>
+                    <h3 style="font-size:1.3rem;font-weight:700;margin-bottom:12px;">Таргетированная реклама</h3>
+                    <p style="color:#888;line-height:1.7;">Точный таргетинг на вашу целевую аудиторию в социальных сетях с высокой конверсией.</p>
+                    <div style="margin-top:20px;display:flex;flex-wrap:gap:8px;">
+                        <span style="background:rgba(16,185,129,0.1);color:#10b981;padding:4px 12px;border-radius:20px;font-size:0.8rem;">VK Ads</span>
+                        <span style="background:rgba(16,185,129,0.1);color:#10b981;padding:4px 12px;border-radius:20px;font-size:0.8rem;">myTarget</span>
+                    </div>
+                </div>
+
+                <div class="service-card reveal reveal-delay-4">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-yellow-500/20 to-yellow-500/5 flex items-center justify-center mb-6">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    </div>
+                    <h3 style="font-size:1.3rem;font-weight:700;margin-bottom:12px;">Контент-маркетинг</h3>
+                    <p style="color:#888;line-height:1.7;">Создание экспертного контента, который привлекает аудиторию и формирует доверие к бренду.</p>
+                    <div style="margin-top:20px;display:flex;flex-wrap:gap:8px;">
+                        <span style="background:rgba(245,158,11,0.1);color:#f59e0b;padding:4px 12px;border-radius:20px;font-size:0.8rem;">Статьи</span>
+                        <span style="background:rgba(245,158,11,0.1);color:#f59e0b;padding:4px 12px;border-radius:20px;font-size:0.8rem;">Видео</span>
+                        <span style="background:rgba(245,158,11,0.1);color:#f59e0b;padding:4px 12px;border-radius:20px;font-size:0.8rem;">Кейсы</span>
+                    </div>
+                </div>
+
+                <div class="service-card reveal reveal-delay-5">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-cyan-500/5 flex items-center justify-center mb-6">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+                    </div>
+                    <h3 style="font-size:1.3rem;font-weight:700;margin-bottom:12px;">Веб-аналитика</h3>
+                    <p style="color:#888;line-height:1.7;">Глубокий анализ данных, настройка систем аналитики и визуализация ключевых метрик.</p>
+                    <div style="margin-top:20px;display:flex;flex-wrap:gap:8px;">
+                        <span style="background:rgba(6,182,212,0.1);color:#06b6d4;padding:4px 12px;border-radius:20px;font-size:0.8rem;">Я.Метрика</span>
+                        <span style="background:rgba(6,182,212,0.1);color:#06b6d4;padding:4px 12px;border-radius:20px;font-size:0.8rem;">GA4</span>
+                        <span style="background:rgba(6,182,212,0.1);color:#06b6d4;padding:4px 12px;border-radius:20px;font-size:0.8rem;">Дашборды</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cases -->
+    <section id="cases" style="background:rgba(255,255,255,0.01);">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <div class="section-label justify-center">
+                    <span>Кейсы</span>
+                </div>
+                <h2 class="section-title">Результаты, которые <span style="color:#6366f1;">говорят сами за себя</span></h2>
+                <p style="color:#888;max-w-2xl;margin:0 auto;">Реальные проекты с измеримыми результатами</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="case-card reveal">
+                    <div class="case-image img-placeholder" style="background:linear-gradient(135deg, #1e1b4b, #312e81);">
+                        <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="rgba(99,102,241,0.3)" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    </div>
+                    <div style="padding:24px;">
+                        <div style="font-size:0.8rem;color:#6366f1;margin-bottom:8px;">E-commerce • SEO + PPC</div>
+                        <h3 style="font-size:1.2rem;font-weight:700;margin-bottom:10px;">Интернет-магазин электроники</h3>
+                        <div class="flex gap-4 mt-4">
+                            <div><div style="font-weight:700;color:#22c55e;">+320%</div><div style="font-size:0.8rem;color:#666;">Трафик</div></div>
+                            <div><div style="font-weight:700;color:#6366f1;">+180%</div><div style="font-size:0.8rem;color:#666;">Продажи</div></div>
+                            <div><div style="font-weight:700;color:#f59e0b;">ROI 4.5x</div><div style="font-size:0.8rem;color:#666;">Окупаемость</div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="case-card reveal reveal-delay-1">
+                    <div class="case-image img-placeholder" style="background:linear-gradient(135deg, #1a1a2e, #16213e);">
+                        <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="rgba(139,92,246,0.3)" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    </div>
+                    <div style="padding:24px;">
+                        <div style="font-size:0.8rem;color:#8b5cf6;margin-bottom:8px;">Недвижимость • SMM + Таргет</div>
+                        <h3 style="font-size:1.2rem;font-weight:700;margin-bottom:10px;">Застройщик «Город Парк»</h3>
+                        <div class="flex gap-4 mt-4">
+                            <div><div style="font-weight:700;color:#22c55e;">+450%</div><div style="font-size:0.8rem;color:#666;">Лиды</div></div>
+                            <div><div style="font-weight:700;color:#6366f1;">-60%</div><div style="font-size:0.8rem;color:#666;">Стоимость лида</div></div>
+                            <div><div style="font-weight:700;color:#f59e0b;">1247</div><div style="font-size:0.8rem;color:#666;">Заявок/мес</div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="case-card reveal reveal-delay-2">
+                    <div class="case-image img-placeholder" style="background:linear-gradient(135deg, #2d1b69, #11998e);">
+                        <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="rgba(16,185,129,0.3)" stroke-width="1.5"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+                    </div>
+                    <div style="padding:24px;">
+                        <div style="font-size:0.8rem;color:#10b981;margin-bottom:8px;">HoReCa • Комплексный маркетинг</div>
+                        <h3 style="font-size:1.2rem;font-weight:700;margin-bottom:10px;">Сеть ресторанов «Вкусно»</h3>
+                        <div class="flex gap-4 mt-4">
+                            <div><div style="font-weight:700;color:#22c55e;">+210%</div><div style="font-size:0.8rem;color:#666;">Бронирования</div></div>
+                            <div><div style="font-weight:700;color:#6366f1;">50K+</div><div style="font-size:0.8rem;color:#666;">Подписчиков</div></div>
+                            <div><div style="font-weight:700;color:#f59e0b;">8.5%</div><div style="font-size:0.8rem;color:#666;">ER</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12 reveal">
+                <a href="#contact" class="btn-secondary">Все кейсы →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process -->
+    <section id="process">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <div class="section-label justify-center">
+                    <span>Как мы работаем</span>
+                </div>
+                <h2 class="section-title">Прозрачный <span style="color:#6366f1;">процесс работы</span></h2>
+                <p style="color:#888;max-w-2xl;margin:0 auto;">Чёткие этапы, понятные сроки, измеримые результаты</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 relative">
+                <div class="reveal text-center">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 to-indigo-600 flex items-center justify-center mx-auto mb-6 text-2xl font-bold">1</div>
+                    <h3 style="font-size:1.15rem;font-weight:700;margin-bottom:10px;">Аудит и анализ</h3>
+                    <p style="color:#888;font-size:0.95rem;line-height:1.6;">Глубокий анализ вашего бизнеса, конкурентов и целевой аудитории</p>
+                </div>
+                <div class="reveal reveal-delay-1 text-center">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center mx-auto mb-6 text-2xl font-bold">2</div>
+                    <h3 style="font-size:1.15rem;font-weight:700;margin-bottom:10px;">Стратегия</h3>
+                    <p style="color:#888;font-size:0.95rem;line-height:1.6;">Разрабатываем индивидуальную стратегию с конкретными KPI</p>
+                </div>
+                <div class="reveal reveal-delay-2 text-center">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-pink-500 to-pink-600 flex items-center justify-center mx-auto mb-6 text-2xl font-bold">3</div>
+                    <h3 style="font-size:1.15rem;font-weight:700;margin-bottom:10px;">Реализация</h3>
+                    <p style="color:#888;font-size:0.95rem;line-height:1.6;">Запуск рекламных кампаний, оптимизация и A/B тестирование</p>
+                </div>
+                <div class="reveal reveal-delay-3 text-center">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center mx-auto mb-6 text-2xl font-bold">4</div>
+                    <h3 style="font-size:1.15rem;font-weight:700;margin-bottom:10px;">Масштабирование</h3>
+                    <p style="color:#888;font-size:0.95rem;line-height:1.6;">Анализ результатов, оптимизация и масштабирование успешных каналов</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" style="background:rgba(255,255,255,0.01);">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <div class="section-label justify-center">
+                    <span>Тарифы</span>
+                </div>
+                <h2 class="section-title">Прозрачные <span style="color:#6366f1;">цены</span></h2>
+                <p style="color:#888;max-w-2xl;margin:0 auto;">Выберите подходящий пакет или запросите индивидуальное предложение</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                <div class="pricing-card reveal">
+                    <div style="font-size:0.85rem;color:#888;margin-bottom:8px;">Стартовый</div>
+                    <div style="font-size:2.5rem;font-weight:800;font-family:'Space Grotesk';">
+                        30 000 <span style="font-size:1rem;color:#888;">₽/мес</span>
+                    </div>
+                    <p style="color:#666;font-size:0.9rem;margin:16px 0 24px;">Для малого бизнеса и стартапов</p>
+                    <ul style="list-style:none;padding:0;">
+                        <li style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05);color:#a0a0b0;display:flex;align-items:center;gap:10px;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                            SEO-аудит сайта
+                        </li>
+                        <li style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05);color:#a0a0b0;display:flex;align-items:center;gap:10px;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                            Настройка 1 рекламного канала
+                        </li>
+                        <li style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05);color:#a0a0b0;display:flex;align-items:center;gap:10px;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                            Ежемесячный отчёт
+                        </li>
+                        <li style="padding:10px 0;color:#a0a0b0;display:flex;align-items:center;gap:10px;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                            Базовая аналитика
+                        </li>
+                    </ul>
+                    <a href="#contact" class="btn-secondary w-full text-center block mt-8">Выбрать</a>
+                </div>
+
+                <div class="pricing-card featured reveal reveal-delay-1">
+                    <div style="font-size:0.85rem;color:#888;margin-bottom:8px;">Бизнес</div>
+                    <div style="font-size:2.5rem;font-weight:800;font-family:'Space Grotesk';">
+                        75 000 <span style="font-size:1rem;color:#888;">₽/мес</span>
+                    </div>
+                    <p style="color:#666;font-size:0.9rem;margin:16px 0 24px;">Для растущего бизнеса</p>
+                    <ul style="list-style:none;padding:0;">
+                        <li style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05);color:#a0a0b0;display:flex;align-items:center;gap:10px;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                            Всё из «Стартового»
+                        </li>
+                        <li style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05);color:#a0a0b0;display:flex;align-items:center;gap:10px;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                            До 3 рекламных каналов
+                        </li>
+                        <li style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05);color:#a0a0b0;display:flex;align-items:center;gap:10px;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                            SMM (2 соцсети)
+                        </li>
+                        <li style="padding:10px 0;color:#a0a0b0;display:flex;align-items:center;gap:10px;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                            Расширенная аналитика + дашборд
+                        </li>
+                    </ul>
+                    <a href="#contact" class="btn-primary w-full text-center block mt-8">Выбрать</a>
+                </div>
+
+                <div class="pricing-card reveal reveal-delay-2">
+                    <div style="font-size:0.85rem;color:#888;margin-bottom:8px;">Премиум</div>
+                    <div style="font-size:2.5rem;font-weight:800;font-family:'Space Grotesk';">
+                        150 000 <span style="font-size:1rem;color:#888;">₽/мес</span>
+                    </div>
+                    <p style="color:#666;font-size:0.9rem;margin:16px 0 24px;">Полное маркетинговое сопровождение</p>
+                    <ul style="list-style:none;padding:0;">
+                        <li style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05);color:#a0a0b0;display:flex;align-items:center;gap:10px;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                            Всё из «Бизнеса»
+                        </li>
+                        <li style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05);color:#a0a0b0;display:flex;align-items:center;gap:10px;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                            Все каналы рекламы
+                        </li>
+                        <li style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05);color:#a0a0b0;display:flex;align-items:center;gap:10px;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                            Контент-маркетинг
+                        </li>
+                        <li style="padding:10px 0;color:#a0a0b0;display:flex;align-items:center;gap:10px;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                            Персональный менеджер 24/7
+                        </li>
+                    </ul>
+                    <a href="#contact" class="btn-secondary w-full text-center block mt-8">Выбрать</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <div class="section-label justify-center">
+                    <span>Отзывы клиентов</span>
+                </div>
+                <h2 class="section-title">Что говорят <span style="color:#6366f1;">наши клиенты</span></h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="testimonial-card reveal">
+                    <p style="color:#b0b0c0;line-height:1.8;margin-bottom:24px;position:relative;z-index:1;">
+                        Команда Evgenyi Marketing полностью перестроила нашу маркетинговую стратегию. За 3 месяца конверсия выросла на 200%, а стоимость лида снизилась вдвое.
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#8b5cf6);display:flex;align-items:center;justify-content:center;font-weight:700;">АК</div>
+                        <div>
+                            <div style="font-weight:600;">Алексей Козлов</div>
+                            <div style="font-size:0.85rem;color:#666;">CEO, TechStore</div>
+                        </div>
+                    </div>
+                    <div class="flex gap-1 mt-4">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </div>
+                </div>
+
+                <div class="testimonial-card reveal reveal-delay-1">
+                    <p style="color:#b0b0c0;line-height:1.8;margin-bottom:24px;position:relative;z-index:1;">
+                        Профессиональный подход к SMM. Наши соцсети ожили — вовлечённость выросла в 5 раз, а органический трафик из соцсетей стал основным источником лидов.
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#ec4899,#f43f5e);display:flex;align-items:center;justify-content:center;font-weight:700;">МП</div>
+                        <div>
+                            <div style="font-weight:600;">Мария Петрова</div>
+                            <div style="font-size:0.85rem;color:#666;">Маркетинг-директор, FoodGroup</div>
+                        </div>
+                    </div>
+                    <div class="flex gap-1 mt-4">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </div>
+                </div>
+
+                <div class="testimonial-card reveal reveal-delay-2">
+                    <p style="color:#b0b0c0;line-height:1.8;margin-bottom:24px;position:relative;z-index:1;">
+                        Отличная работа по SEO. За полгода мы вышли в топ-3 по основным запросам. Органический трафик вырос на 400%, что существенно снизило расходы на рекламу.
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#10b981,#34d399);display:flex;align-items:center;justify-content:center;font-weight:700;">СВ</div>
+                        <div>
+                            <div style="font-weight:600;">Сергей Волков</div>
+                            <div style="font-size:0.85rem;color:#666;">Основатель, BuildPro</div>
+                        </div>
+                    </div>
+                    <div class="flex gap-1 mt-4">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="py-20">
+        <div class="max-w-5xl mx-auto px-6 reveal">
+            <div class="relative rounded-3xl overflow-hidden" style="background:linear-gradient(135deg, #1e1b4b, #312e81, #4c1d95);">
+                <div class="absolute inset-0 opacity-20">
+                    <div class="absolute top-10 right-10 w-40 h-40 rounded-full bg-indigo-500 blur-3xl"></div>
+                    <div class="absolute bottom-10 left-10 w-60 h-60 rounded-full bg-purple-500 blur-3xl"></div>
+                </div>
+                <div class="relative px-8 py-16 md:px-16 text-center">
+                    <h2 style="font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:800;margin-bottom:16px;">Готовы увеличить прибыль?</h2>
+                    <p style="color:rgba(255,255,255,0.7);max-w-xl;margin:0 auto 32px;font-size:1.1rem;">Получите бесплатный аудит вашего маркетинга и персональную стратегию роста</p>
+                    <a href="#contact" class="btn-primary" style="background:white;color:#1e1b4b;font-weight:700;">Получить бесплатный аудит →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" style="background:rgba(255,255,255,0.01);">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div class="reveal">
+                    <div class="section-label">
+                        <span>Связаться с нами</span>
+                    </div>
+                    <h2 class="section-title">Давайте обсудим <span style="color:#6366f1;">ваш проект</span></h2>
+                    <p style="color:#888;line-height:1.8;margin-bottom:40px;">Заполните форму и мы свяжемся с вами в течение 2 часов для бесплатной консультации</p>
+
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-indigo-500/10 flex items-center justify-center flex-shrink-0">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            </div>
+                            <div>
+                                <div style="font-size:0.85rem;color:#666;">Телефон</div>
+                                <div style="font-weight:600;">+7 (999) 123-45-67</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-indigo-500/10 flex items-center justify-center flex-shrink-0">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            </div>
+                            <div>
+                                <div style="font-size:0.85rem;color:#666;">Email</div>
+                                <div style="font-weight:600;">hello@evgenyi-marketing.ru</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-indigo-500/10 flex items-center justify-center flex-shrink-0">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            </div>
+                            <div>
+                                <div style="font-size:0.85rem;color:#666;">Офис</div>
+                                <div style="font-weight:600;">Москва, ул. Примерная, 42</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social links -->
+                    <div class="flex gap-4 mt-8">
+                        <a href="#" class="tech-icon" title="Telegram">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="#6366f1"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                        </a>
+                        <a href="#" class="tech-icon" title="WhatsApp">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="#25d366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+                        </a>
+                        <a href="#" class="tech-icon" title="VK">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="#4a76a8"><path d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.391 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.864-.525-2.05-1.727-1.033-1-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.118-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.096c0-.254.102-.491.593-.491h1.744c.44 0 .61.203.78.678.863 2.49 2.303 4.675 2.896 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.204.17-.407.44-.407h2.744c.373 0 .508.203.508.644v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.27-1.422 2.18-3.61 2.18-3.61.119-.254.322-.491.763-.491h1.744c.525 0 .644.27.525.644-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.744-.576.744z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="reveal reveal-delay-2">
+                    <form id="contactForm" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:24px;padding:40px;">
+                        <div class="grid md:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label style="font-size:0.85rem;color:#888;margin-bottom:6px;display:block;">Имя</label>
+                                <input type="text" class="form-input" placeholder="Ваше имя" required>
+                            </div>
+                            <div>
+                                <label style="font-size:0.85rem;color:#888;margin-bottom:6px;display:block;">Телефон</label>
+                                <input type="tel" class="form-input" placeholder="+7 (___) ___-__-__" required>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label style="font-size:0.85rem;color:#888;margin-bottom:6px;display:block;">Email</label>
+                            <input type="email" class="form-input" placeholder="your@email.com" required>
+                        </div>
+                        <div class="mb-4">
+                            <label style="font-size:0.85rem;color:#888;margin-bottom:6px;display:block;">Услуга</label>
+                            <select class="form-input">
+                                <option value="" style="background:#1a1a2e;">Выберите услугу</option>
+                                <option value="seo" style="background:#1a1a2e;">SEO продвижение</option>
+                                <option value="ppc" style="background:#1a1a2e;">Контекстная реклама</option>
+                                <option value="smm" style="background:#1a1a2e;">SMM</option>
+                                <option value="target" style="background:#1a1a2e;">Таргетированная реклама</option>
+                                <option value="content" style="background:#1a1a2e;">Контент-маркетинг</option>
+                                <option value="complex" style="background:#1a1a2e;">Комплексный маркетинг</option>
+                            </select>
+                        </div>
+                        <div class="mb-6">
+                            <label style="font-size:0.85rem;color:#888;margin-bottom:6px;display:block;">Сообщение</label>
+                            <textarea class="form-input" rows="4" placeholder="Расскажите о вашем проекте..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary w-full">Отправить заявку →</button>
+                        <p style="font-size:0.8rem;color:#555;margin-top:16px;text-align:center;">Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="max-w-7xl mx-auto px-6 py-16">
+            <div class="grid md:grid-cols-4 gap-10 mb-12">
+                <div class="md:col-span-1">
+                    <a href="#hero" class="logo-text" style="font-size:1.3rem;">Evgenyi.Marketing</a>
+                    <p style="color:#666;margin-top:12px;line-height:1.7;font-size:0.9rem;">Комплексный digital-маркетинг для роста вашего бизнеса</p>
+                </div>
+                <div>
+                    <h4 style="font-weight:700;margin-bottom:16px;">Услуги</h4>
+                    <ul style="list-style:none;padding:0;">
+                        <li style="margin-bottom:10px;"><a href="#" style="color:#888;text-decoration:none;font-size:0.9rem;transition:color 0.3s;">SEO продвижение</a></li>
+                        <li style="margin-bottom:10px;"><a href="#" style="color:#888;text-decoration:none;font-size:0.9rem;transition:color 0.3s;">Контекстная реклама</a></li>
+                        <li style="margin-bottom:10px;"><a href="#" style="color:#888;text-decoration:none;font-size:0.9rem;transition:color 0.3s;">SMM</a></li>
+                        <li style="margin-bottom:10px;"><a href="#" style="color:#888;text-decoration:none;font-size:0.9rem;transition:color 0.3s;">Таргетированная реклама</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="font-weight:700;margin-bottom:16px;">Компания</h4>
+                    <ul style="list-style:none;padding:0;">
+                        <li style="margin-bottom:10px;"><a href="#cases" style="color:#888;text-decoration:none;font-size:0.9rem;">Кейсы</a></li>
+                        <li style="margin-bottom:10px;"><a href="#process" style="color:#888;text-decoration:none;font-size:0.9rem;">Процесс</a></li>
+                        <li style="margin-bottom:10px;"><a href="#pricing" style="color:#888;text-decoration:none;font-size:0.9rem;">Цены</a></li>
+                        <li style="margin-bottom:10px;"><a href="#reviews" style="color:#888;text-decoration:none;font-size:0.9rem;">Отзывы</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="font-weight:700;margin-bottom:16px;">Контакты</h4>
+                    <ul style="list-style:none;padding:0;">
+                        <li style="margin-bottom:10px;color:#888;font-size:0.9rem;">+7 (999) 123-45-67</li>
+                        <li style="margin-bottom:10px;color:#888;font-size:0.9rem;">hello@evgenyi-marketing.ru</li>
+                        <li style="margin-bottom:10px;color:#888;font-size:0.9rem;">Москва, ул. Примерная, 42</li>
+                    </ul>
+                </div>
+            </div>
+            <div style="border-top:1px solid rgba(255,255,255,0.05);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+                <div style="color:#555;font-size:0.85rem;">© 2026 Evgenyi.Marketing. Все права защищены.</div>
+                <div style="color:#555;font-size:0.85rem;">
+                    <a href="#" style="color:#555;text-decoration:none;margin-right:16px;">Политика конфиденциальности</a>
+                    <a href="#" style="color:#555;text-decoration:none;">Оферта</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Cursor glow effect
+        const cursorGlow = document.getElementById('cursorGlow');
+        document.addEventListener('mousemove', (e) => {
+            cursorGlow.style.left = e.clientX + 'px';
+            cursorGlow.style.top = e.clientY + 'px';
+        });
+
+        // Scroll progress bar
+        const scrollProgress = document.getElementById('scrollProgress');
+        window.addEventListener('scroll', () => {
+            const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const progress = (scrollTop / scrollHeight) * 100;
+            scrollProgress.style.width = progress + '%';
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('open');
+            document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+        });
+
+        function closeMobileMenu() {
+            hamburger.classList.remove('active');
+            mobileMenu.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        // Reveal on scroll
+        const reveals = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        reveals.forEach(el => revealObserver.observe(el));
+
+        // Counter animation
+        const counters = document.querySelectorAll('.stat-number');
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = parseInt(entry.target.dataset.count);
+                    let current = 0;
+                    const increment = target / 60;
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            entry.target.textContent = target + '+';
+                            clearInterval(timer);
+                        } else {
+                            entry.target.textContent = Math.floor(current);
+                        }
+                    }, 25);
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        counters.forEach(counter => counterObserver.observe(counter));
+
+        // Particles
+        const particlesContainer = document.getElementById('particles');
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            const size = Math.random() * 4 + 1;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = (100 + Math.random() * 20) + '%';
+            particle.style.background = `rgba(${99 + Math.random()*40}, ${102 + Math.random()*40}, ${241}, ${Math.random() * 0.5 + 0.2})`;
+            particle.style.animationDuration = (Math.random() * 15 + 10) + 's';
+            particle.style.animationDelay = Math.random() * 5 + 's';
+            particlesContainer.appendChild(particle);
+
+            setTimeout(() => {
+                particle.remove();
+            }, 25000);
+        }
+
+        // Initial particles
+        for (let i = 0; i < 20; i++) {
+            createParticle();
+        }
+
+        // Continuous particles
+        setInterval(createParticle, 2000);
+
+        // Form submit
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button[type="submit"]');
+            const originalText = btn.textContent;
+            btn.textContent = '✓ Заявка отправлена!';
+            btn.style.background = 'linear-gradient(135deg, #10b981, #34d399)';
+            setTimeout(() => {
+                btn.textContent = originalText;
+                btn.style.background = '';
+                this.reset();
+            }, 3000);
+        });
+
+        // Smooth scroll for all anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Typing effect for hero (optional subtle enhancement)
+        const heroTitle = document.querySelector('.hero-title');
+        if (heroTitle) {
+            heroTitle.style.opacity = '0';
+            heroTitle.style.transform = 'translateY(30px)';
+            setTimeout(() => {
+                heroTitle.style.transition = 'all 1s ease';
+                heroTitle.style.opacity = '1';
+                heroTitle.style.transform = 'translateY(0)';
+            }, 300);
+        }
+    </script>
+</body>
+</html>
+
